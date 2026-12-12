@@ -47,6 +47,27 @@
 # You will probably need this line in most cases:
 -keep public class com.badlogic.gdx.graphics.Color { *; }
 
+# libGDX parses enums by name (texture filters in atlases, etc.)
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
 # These two lines are used with mapping files; see https://developer.android.com/build/shrink-code#retracing
 -keepattributes LineNumberTable,SourceFile
 -renamesourcefileattribute SourceFile
+
+# Stripe 2.0.0 calls TextField.next(boolean), which libGDX 1.14.0 no longer has
+-dontwarn com.ray3k.stripe.Spinner$1
+
+# libGDX parses enums by name (texture filters in atlases, etc.)
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+# Classes the UI skin JSON can name directly
+-keep class com.ray3k.** { *; }
+-keep class com.badlogic.gdx.graphics.g2d.freetype.** { *; }
+
+# Skin tags classes by simple name (needs InnerClasses); Json reads generic field types (needs Signature)
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*

@@ -28,13 +28,14 @@ dependencies {
 
 gdxTeaVM {
   assets.from(rootProject.files('assets'))
-
-  /// You can add additional classes or packages that need reflection here.
-  //reflection.add("gdx.liftoff.reflect")
+  
 
   webDefaults {
     mainClass.set("gdx.liftoff.teavm.TeaVMLauncher")
     htmlTitle.set(appName)
+
+    /// You can add additional classes or packages that need reflection here.
+    //preservedClasses.add('gdx.liftoff.SomeClassToKeep')
   }
 
   js {
